@@ -1,0 +1,515 @@
+
+/* =========================================
+   B-MART BUYER HOMEPAGE
+   Navy Blue | Gold | Cream
+========================================= */
+
+.buyer-home {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px 4%;
+  color: #142b45;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.buyer-home .hero {
+  position: relative;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  padding: 55px 65px;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      105deg,
+      rgba(15, 39, 69, 0.98) 0%,
+      rgba(15, 39, 69, 0.93) 52%,
+      rgba(15, 39, 69, 0.65) 100%
+    ),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85")
+    center/cover no-repeat;
+  box-shadow: 0 12px 35px rgba(15, 39, 69, 0.15);
+}
+
+.buyer-home .hero::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  right: -80px;
+  top: -100px;
+  box-shadow:
+    0 0 0 35px rgba(255,255,255,0.035),
+    0 0 0 70px rgba(255,255,255,0.025);
+}
+
+.buyer-home .hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.buyer-home .hero-label {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: rgba(201, 162, 39, 0.17);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  color: #e5c45b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.buyer-home .hero h2 {
+  max-width: 620px;
+  color: #fff;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+
+.buyer-home .hero p {
+  color: rgba(255,255,255,0.82);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 530px;
+  margin: 0 0 27px;
+}
+
+.buyer-home .hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 23px;
+  background: #c9a227;
+  border: 1px solid #c9a227;
+  color: #142b45;
+  border-radius: 7px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.buyer-home .hero-cta:hover {
+  background: #e1bd48;
+  border-color: #e1bd48;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   SHOPPING BENEFITS
+========================================= */
+
+.buyer-home .shopping-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 25px 0 55px;
+}
+
+.buyer-home .benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #ece8dc;
+  border-radius: 12px;
+  transition: 0.25s ease;
+}
+
+.buyer-home .benefit-item:hover {
+  border-color: #c9a227;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(15,39,69,0.06);
+}
+
+.buyer-home .benefit-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8f1dc;
+  color: #a68113;
+  border-radius: 12px;
+  font-size: 19px;
+}
+
+.buyer-home .benefit-item strong,
+.buyer-home .benefit-item span {
+  display: block;
+}
+
+.buyer-home .benefit-item strong {
+  color: #142b45;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.buyer-home .benefit-item span {
+  color: #7b8491;
+  font-size: 12px;
+}
+
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+.buyer-home .home-section {
+  margin-bottom: 60px;
+}
+
+.buyer-home .home-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.buyer-home .section-label {
+  color: #a68113;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.buyer-home .home-section-heading h3 {
+  color: #142b45;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 7px 0;
+}
+
+.buyer-home .home-section-heading p {
+  color: #7b8491;
+  font-size: 14px;
+  margin: 0;
+}
+
+.buyer-home .section-link {
+  color: #142b45;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.buyer-home .section-link i {
+  color: #c9a227;
+  margin-left: 5px;
+}
+
+.buyer-home .section-link:hover {
+  color: #b18b19;
+}
+
+/* =========================================
+   CATEGORY GRID
+========================================= */
+
+.buyer-home .category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.buyer-home .category-tile {
+  position: relative;
+  display: block;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #e8e5dc;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(15,39,69,0.07);
+}
+
+.buyer-home .category-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.buyer-home .category-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 28, 49, 0.92),
+    rgba(10, 28, 49, 0.02) 75%
+  );
+}
+
+.buyer-home .category-tile:hover img {
+  transform: scale(1.08);
+}
+
+.buyer-home .category-overlay {
+  position: absolute;
+  z-index: 1;
+  left: 17px;
+  right: 17px;
+  bottom: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.buyer-home .category-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.buyer-home .category-name i {
+  color: #e5c45b;
+}
+
+.buyer-home .category-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c9a227;
+  color: #142b45;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.buyer-home .product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* ProductCard styling */
+.buyer-home .product-grid > * {
+  min-width: 0;
+}
+
+.buyer-home .product-grid > * {
+  border-radius: 12px;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.buyer-home .home-empty {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 45px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed #d9d3c4;
+  border-radius: 13px;
+}
+
+.buyer-home .home-empty > i {
+  font-size: 38px;
+  color: #c9a227;
+  margin-bottom: 14px;
+}
+
+.buyer-home .home-empty h3 {
+  color: #142b45;
+  margin: 8px 0;
+}
+
+.buyer-home .home-empty p {
+  color: #7b8491;
+  font-size: 14px;
+}
+
+/* =========================================
+   BOTTOM BANNER
+========================================= */
+
+.buyer-home .home-bottom-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 35px 40px;
+  margin: 20px 0 35px;
+  background: #142b45;
+  border-radius: 14px;
+  color: #fff;
+}
+
+.buyer-home .home-bottom-banner span {
+  color: #e5c45b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.buyer-home .home-bottom-banner h3 {
+  color: #fff;
+  font-size: 23px;
+  margin: 9px 0;
+}
+
+.buyer-home .home-bottom-banner p {
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+  margin: 0;
+}
+
+.buyer-home .home-bottom-banner .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #c9a227;
+  color: #142b45;
+  border: 1px solid #c9a227;
+  border-radius: 7px;
+  padding: 13px 20px;
+  text-decoration: none;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .buyer-home .category-grid,
+  .buyer-home .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .buyer-home .hero {
+    padding: 45px;
+  }
+}
+
+@media (max-width: 768px) {
+  .buyer-home {
+    padding: 20px 4%;
+  }
+
+  .buyer-home .hero {
+    min-height: 330px;
+    padding: 35px 25px;
+  }
+
+  .buyer-home .shopping-benefits {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .buyer-home .category-grid,
+  .buyer-home .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .buyer-home .category-tile {
+    height: 180px;
+  }
+
+  .buyer-home .home-section-heading h3 {
+    font-size: 22px;
+  }
+
+  .buyer-home .home-bottom-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 27px;
+  }
+}
+
+@media (max-width: 480px) {
+  .buyer-home {
+    padding: 15px 12px;
+  }
+
+  .buyer-home .hero {
+    min-height: 310px;
+    padding: 28px 20px;
+    border-radius: 12px;
+  }
+
+  .buyer-home .hero h2 {
+    font-size: 29px;
+  }
+
+  .buyer-home .hero p {
+    font-size: 13px;
+  }
+
+  .buyer-home .category-grid,
+  .buyer-home .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .buyer-home .category-tile {
+    height: 155px;
+  }
+
+  .buyer-home .category-overlay {
+    left: 10px;
+    right: 10px;
+    bottom: 11px;
+  }
+
+  .buyer-home .category-name {
+    font-size: 11px;
+  }
+
+  .buyer-home .category-arrow {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+
+  .buyer-home .home-section-heading {
+    align-items: flex-start;
+  }
+
+  .buyer-home .home-section-heading h3 {
+    font-size: 20px;
+  }
+
+  .buyer-home .home-section-heading p {
+    font-size: 12px;
+  }
+
+  .buyer-home .section-link {
+    font-size: 11px;
+  }
+
+  .buyer-home .home-bottom-banner h3 {
+    font-size: 20px;
+  }
+}

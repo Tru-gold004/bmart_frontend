@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { CATEGORIES } from '../../Data/sampleData';
+import ApiUrl from '../../constants/ApiUrl';
 
 const empty = {
   name: '',
@@ -22,10 +23,66 @@ export default function ProductForm() {
   const [form, setForm] = useState(empty);
   const [imageFile, setImageFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [removeExistingImage, setRemoveExistingImage] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(isEdit);
 
+  // FETCH PRODUCT FOR EDITING
+  useEffect(() => {
+    if (!isEdit) return;
+
+    const fetchProduct = async () => {
+      const token = localStorage.getItem('bmart_token');
+
+      if (!token) {
+        setError('Please login before editing a product.');
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `${ApiUrl.PRODUCTS}/${id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || 'Unable to fetch product.');
+        }
+
+        const product = data.product;
+
+        setForm({
+          name: product.name || '',
+          category: product.category || CATEGORIES[0],
+          description: product.description || '',
+          price: product.price ?? '',
+          stock: product.stock ?? '',
+          available: Boolean(product.available),
+          image: product.image || null,
+        });
+
+        setPreviewUrl(product.image || null);
+      } catch (err) {
+        console.error('Fetch product error:', err);
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProduct();
+  }, [id, isEdit]);
+
+  // CLEAN UP IMAGE PREVIEW
   useEffect(() => {
     return () => {
       if (previewUrl?.startsWith('blob:')) {
@@ -34,6 +91,7 @@ export default function ProductForm() {
     };
   }, [previewUrl]);
 
+  // HANDLE FORM INPUTS
   const change = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -46,27 +104,35 @@ export default function ProductForm() {
     setSuccess('');
   };
 
+  // SELECT PRODUCT IMAGE
   const selectImage = (e) => {
     const file = e.target.files?.[0];
 
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      setError('Choose an image file.');
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/gif',
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      setError('Choose a JPG, PNG, WEBP or GIF image.');
+      e.target.value = '';
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
       setError('Image must be 5 MB or smaller.');
+      e.target.value = '';
       return;
-    }
-
-    if (previewUrl?.startsWith('blob:')) {
-      URL.revokeObjectURL(previewUrl);
     }
 
     setImageFile(file);
     setPreviewUrl(URL.createObjectURL(file));
+    setRemoveExistingImage(false);
+
     setForm((f) => ({
       ...f,
       image: file,
@@ -76,64 +142,129 @@ export default function ProductForm() {
     setSuccess('');
   };
 
+  // REMOVE SELECTED OR EXISTING IMAGE
   const clearImage = () => {
-    if (previewUrl?.startsWith('blob:')) {
-      URL.revokeObjectURL(previewUrl);
-    }
-
     setImageFile(null);
     setPreviewUrl(null);
+    setRemoveExistingImage(true);
 
     setForm((f) => ({
       ...f,
       image: null,
     }));
+
+    const fileInput = document.getElementById('product-image');
+
+    if (fileInput) {
+      fileInput.value = '';
+    }
+
+    setError('');
+    setSuccess('');
   };
 
-  const submit = (e) => {
+  // SUBMIT PRODUCT
+  const submit = async (e) => {
     e.preventDefault();
 
     const numPrice = Number(form.price);
     const numStock = Number(form.stock);
 
-    if (!form.name.trim() || form.price === '' || form.stock === '') {
+    if (
+      !form.name.trim() ||
+      form.price === '' ||
+      form.stock === ''
+    ) {
       return setError('Name, price and stock are required.');
     }
 
     if (
-      Number.isNaN(numPrice) ||
+      !Number.isFinite(numPrice) ||
       numPrice < 0 ||
-      Number.isNaN(numStock) ||
-      numStock < 0 ||
-      !Number.isInteger(numStock)
+      !Number.isInteger(numStock) ||
+      numStock < 0
     ) {
       return setError(
         'Price must be 0 or higher, and stock must be a whole number.'
       );
     }
 
+    const token = localStorage.getItem('bmart_token');
+
+    if (!token) {
+      return setError('Please login before uploading a product.');
+    }
+
     setError('');
+    setSuccess('');
     setSaving(true);
 
-    // Frontend-only preparation.
-    // API integration will be added later.
-    const productData = {
-      ...form,
-      name: form.name.trim(),
-      price: numPrice,
-      stock: numStock,
-      available: Boolean(form.available),
-      imageFile,
-    };
+    try {
+      const productData = new FormData();
 
-    console.log('Product form data:', productData);
+      productData.append('name', form.name.trim());
+      productData.append('category', form.category);
+      productData.append('description', form.description);
+      productData.append('price', String(numPrice));
+      productData.append('stock', String(numStock));
+      productData.append('available', String(form.available));
+      productData.append('removeImage', String(removeExistingImage));
 
-    setSuccess(
-      'Form validated successfully. API integration is pending.'
-    );
+      if (imageFile) {
+        productData.append('image', imageFile);
+      }
 
-    setSaving(false);
+      const response = await fetch(
+        isEdit
+          ? `${ApiUrl.PRODUCTS}/${id}`
+          : ApiUrl.PRODUCTS,
+        {
+          method: isEdit ? 'PUT' : 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: productData,
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || 'Unable to save product.'
+        );
+      }
+
+      setSuccess(
+        isEdit
+          ? 'Product updated successfully!'
+          : 'Product uploaded successfully!'
+      );
+
+      console.log('Saved product:', data.product || data);
+
+      setTimeout(() => {
+        navigate('/seller/products');
+      }, 1200);
+
+    } catch (err) {
+      console.error('Product save error:', err);
+
+      setError(
+        err.message || 'Unable to connect to the server.'
+      );
+    } finally {
+      setSaving(false);
+    }
   };
+
+  if (loading) {
+    return (
+      <section>
+        <h2>Loading product...</h2>
+      </section>
+    );
+  }
 
   return (
     <section>
@@ -203,6 +334,7 @@ export default function ProductForm() {
         <label>
           Product photo
           <input
+            id="product-image"
             type="file"
             accept="image/jpeg,image/png,image/webp,image/gif"
             onChange={selectImage}
@@ -250,6 +382,7 @@ export default function ProductForm() {
             type="button"
             className="btn"
             onClick={() => navigate('/seller/products')}
+            disabled={saving}
           >
             Cancel
           </button>
@@ -259,7 +392,11 @@ export default function ProductForm() {
             className="btn primary"
             disabled={saving}
           >
-            {saving ? 'Processing...' : 'Save Product'}
+            {saving
+              ? 'Saving...'
+              : isEdit
+                ? 'Update Product'
+                : 'Save Product'}
           </button>
         </div>
       </form>

@@ -1,8 +1,8 @@
-export const BASE_URL = "http://localhost:5000/api/auth";
-export const IMAGE_URL = "http://localhost:5000";
+// export const BASE_URL = "http://localhost:5000/api/auth";
+// export const IMAGE_URL = "http://localhost:5000";
 
-// export const BASE_URL = "https://bmart-backend-eight.vercel.app/api/auth";
-// export const IMAGE_URL = "https://bmart-backend-eight.vercel.app";
+export const BASE_URL = "https://bmart-backend-eight.vercel.app/api/auth";
+export const IMAGE_URL = "https://bmart-backend-eight.vercel.app";
 
 const ApiUrl = {
   REGISTER_USERS: `${BASE_URL}/register`,
